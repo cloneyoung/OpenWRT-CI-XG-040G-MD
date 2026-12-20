@@ -62,7 +62,9 @@ env:
 jobs:
   core:
     name: ${{inputs.WRT_SOURCE}}
-    runs-on: ubuntu-latest
+    # 固定 24.04：ubuntu-latest 已迁移到 Ubuntu 26.04(resolute)，
+    # 上游 init_build_environment.sh 不识别该代号会直接 exit 1
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout Projects
         uses: actions/checkout@main
